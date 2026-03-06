@@ -5,14 +5,14 @@ import java.util.Set;
 
 public class GameValidator {
     public static boolean validate(String gridLayout, int gridSize, String userCode) {
-        // Parse Layout
+        // Parse Layout // Data Member in Matrix 
         Set<String> walls = new HashSet<>();
         Set<String> hazards = new HashSet<>(); // Lava, Mines, Spikes
         Set<String> bushes = new HashSet<>();
 
         int startR = 0, startC = 0;
         int goalR = -1, goalC = -1;
-
+        // Grid Layout Setting
         if (gridLayout == null || gridLayout.isEmpty())
             return false;
         
@@ -22,14 +22,14 @@ public class GameValidator {
             if (trimmed.isEmpty())
                 continue;
 
-            String[] parts = trimmed.split(",");
+            String[] parts = trimmed.split(","); // Element in Grid Layout Determined
             if (parts.length >= 3) {
                 try {
                     int r = Integer.parseInt(parts[0].trim());
                     int c = Integer.parseInt(parts[1].trim());
                     String type = parts[2].trim().toUpperCase();
 
-                    if (type.contains("WALL"))
+                    if (type.contains("WALL")) // Wall Element & we call WALL to get function of walls
                         walls.add(r + "," + c);
                     else if (type.contains("LAVA") || type.contains("MINE") || type.contains("SPIKE"))
                         hazards.add(r + "," + c);
@@ -52,7 +52,7 @@ public class GameValidator {
         if (userCode == null)
             return false;
 
-        String[] lines = userCode.split("[;\\n]+");
+        String[] lines = userCode.split("[;\\n]+"); //Block current movement detection
         int currR = startR;
         int currC = startC;
 
@@ -61,10 +61,10 @@ public class GameValidator {
             if (line.isEmpty() || line.startsWith("//"))
                 continue;
 
-            String action = "";
-            int steps = 0;
+            String action = ""; //Action New Variable
+            int steps = 0; // Step New Variable 
 
-            // Match command
+            // Match command // MOvement Commands
             if (line.startsWith("moveRight"))
                 action = "moveRight";
             else if (line.startsWith("moveLeft"))
@@ -94,12 +94,12 @@ public class GameValidator {
                 continue;
             }
 
-            // Determine direction and type
+            // Determine direction and type 
             int dr = 0, dc = 0;
             boolean isJump = action.startsWith("jump");
             String dirStr = action.replace("jump", "move");
 
-            if (dirStr.equals("moveRight"))
+            if (dirStr.equals("moveRight")) // Giving values to directions
                 dc = 1;
             else if (dirStr.equals("moveLeft"))
                 dc = -1;
@@ -108,7 +108,7 @@ public class GameValidator {
             else if (dirStr.equals("moveUp"))
                 dr = -1;
 
-            if (isJump) {
+            if (isJump) {  // New Variable for Jumping Logic
                 // Jump Logic
                 int tempR = currR;
                 int tempC = currC;
